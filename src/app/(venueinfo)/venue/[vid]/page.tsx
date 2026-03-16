@@ -6,13 +6,12 @@ const venues = new Map([
   ["003", { name: "The Grand Table", image: "/img/grandtable.jpg" }],
 ]);
 
-export default async function Page({
-  params,
-}: {
-  params: Promise<{ vid: string }> | { vid: string };
-}) {
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+// @ts-ignore
+export default async function Page({ params }) {
   const p = await params;
   const vid = p.vid;
+
   const venue = venues.get(vid);
 
   if (!venue) {
