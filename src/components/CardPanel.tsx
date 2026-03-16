@@ -3,6 +3,18 @@
 import { useReducer } from "react";
 import Card from "./Card";
 
+type Venue = {
+  vid: string;
+  name: string;
+  image: string;
+};
+
+const venues: Venue[] = [
+  { vid: "001", name: "The Bloom Pavilion", image: "/img/bloom.jpg" },
+  { vid: "002", name: "Spark Space", image: "/img/sparkspace.jpg" },
+  { vid: "003", name: "The Grand Table", image: "/img/grandtable.jpg" },
+];
+
 type Action =
   | { type: "set"; venue: string; rating: number }
   | { type: "remove"; venue: string };
@@ -28,7 +40,7 @@ export default function CardPanel() {
       ["The Bloom Pavilion", 0],
       ["Spark Space", 0],
       ["The Grand Table", 0],
-    ]),
+    ])
   );
 
   return (
@@ -40,32 +52,19 @@ export default function CardPanel() {
           flexDirection: "row",
           flexWrap: "wrap",
           justifyContent: "space-around",
-          alignContent: "space-around",
         }}
       >
-        <Card
-          venueName="The Bloom Pavilion"
-          imgSrc="/img/bloom.jpg"
-          onRate={(v) =>
-            dispatch({ type: "set", venue: "The Bloom Pavilion", rating: v })
-          }
-        />
-
-        <Card
-          venueName="Spark Space"
-          imgSrc="/img/sparkspace.jpg"
-          onRate={(v) =>
-            dispatch({ type: "set", venue: "Spark Space", rating: v })
-          }
-        />
-
-        <Card
-          venueName="The Grand Table"
-          imgSrc="/img/grandtable.jpg"
-          onRate={(v) =>
-            dispatch({ type: "set", venue: "The Grand Table", rating: v })
-          }
-        />
+        {venues.map((v) => (
+          <Card
+            key={v.vid}
+            venueName={v.name}
+            imgSrc={v.image}
+            vid={v.vid}
+            onRate={(r) =>
+              dispatch({ type: "set", venue: v.name, rating: r })
+            }
+          />
+        ))}
       </div>
 
       <div>
